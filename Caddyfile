@@ -1,0 +1,10 @@
+# Example Caddy reverse proxy config for mini-01 load balancing across mini-02 & mini-03
+colton.info, www.colton.info {
+    encode zstd gzip
+
+    reverse_proxy 10.0.4.12:3000 10.0.4.13:3000 {
+        health_uri /api/health
+        health_interval 15s
+        lb_policy round_robin
+    }
+}

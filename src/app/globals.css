@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg: #07090d;
+  --surface: #0e1118;
+  --surface-elevated: #141923;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #f4f6fb;
+  --text-secondary: #98a2b3;
+  --text-muted: #667085;
+  --accent: #38bdf8;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Subtle architectural dot grid for hero / headers */
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Refined scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Pulse animation for approaching CTA trains */
+@keyframes train-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  75%, 100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.animate-train-ping {
+  animation: train-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Editorial prose styling for blog articles */
+.prose-colton h1,
+.prose-colton h2,
+.prose-colton h3 {
+  color: #f4f6fb;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.prose-colton h2 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  margin-top: 2.5rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.prose-colton h3 {
+  font-size: 1.15rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.prose-colton p {
+  color: #c2cad6;
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+}
+
+.prose-colton ul,
+.prose-colton ol {
+  color: #c2cad6;
+  margin-bottom: 1.25rem;
+  padding-left: 1.4rem;
+}
+
+.prose-colton ul {
+  list-style-type: disc;
+}
+
+.prose-colton ol {
+  list-style-type: decimal;
+}
+
+.prose-colton li {
+  margin-bottom: 0.45rem;
+  line-height: 1.75;
+}
+
+.prose-colton strong {
+  color: #f4f6fb;
+  font-weight: 600;
+}
+
+.prose-colton a {
+  color: #38bdf8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(56, 189, 248, 0.4);
+}
+
+.prose-colton a:hover {
+  text-decoration-color: #38bdf8;
+}
+
+.prose-colton blockquote {
+  border-left: 2px solid #38bdf8;
+  background: rgba(56, 189, 248, 0.05);
+  padding: 0.85rem 1.2rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  margin: 1.5rem 0;
+  color: #d0d7e2;
+}
+
+.prose-colton blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-colton code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.35rem;
+  color: #e2e8f0;
+}
+
+.prose-colton pre {
+  background: #0c0f15;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 0.75rem;
+  padding: 1.15rem 1.25rem;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+
+.prose-colton pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+}
+
+.prose-colton table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+}
+
+.prose-colton th {
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  color: #f4f6fb;
+  font-weight: 600;
+}
+
+.prose-colton td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #b4becd;
+}
+
+.prose-colton hr {
+  border-color: rgba(255, 255, 255, 0.08);
+  margin: 2rem 0;
+}
